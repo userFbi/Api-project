@@ -1,12 +1,40 @@
 const jwt = require('jsonwebtoken')
 const AUTH = require('../model/auth')
+const nodemailer = require("nodemailer");
+
+// Create a transporter using SMTP
+const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+        user: "pawartushar2024.katargam@gmail.com",
+        pass: "sidpsvtgflchdodz",
+    },
+});
+
+const sendEmail = async (email) => {
+    try {
+        const info = await transporter.sendMail({
+            from: '"Tushar Admin" <pawartushar2024.katargam@gmail.com>',
+            to: email,
+            subject: "User Registration Success",
+            text: "Welcome to our platform!",
+        });
+        console.log("Email sent successfully: ", info.messageId);
+    } catch (err) {
+        // This log is crucial to see why it's failing
+        console.error("NODEMAILER ERROR:", err.message);
+    }
+}
 
 exports.createUser = async (req, res) => {
+
     try {
 
         const data = req.body
 
         const allData = await AUTH.create(data)
+
+        await sendEmail(allData.email);
 
         const token = jwt.sign({ id: allData._id }, 'surat')
 

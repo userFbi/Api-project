@@ -22,8 +22,10 @@ const marksRoute = require('./routes/marks')
 
 var app = express();
 app.get('/', (req, res) => {
-  res.send("API Working")
+  res.send("<h1>Api is working!</h1>")
 })
+
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
