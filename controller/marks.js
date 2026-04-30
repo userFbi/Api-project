@@ -21,8 +21,7 @@ exports.createMarks = async (req, res) => {
 
 exports.viewMarks = async (req, res) => {
     try {
-
-        const data = await MARKS.find()
+        const data = await MARKS.find().populate('student_name')
 
         res.status(200).json({
             status: 'Success',

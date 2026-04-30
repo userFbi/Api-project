@@ -27,7 +27,6 @@ exports.viewStudent = async (req, res) => {
     try {
 
         const data = await STUDENT.find()
-
         res.status(201).json({
             status: 'Success',
             message: 'student get Success',
