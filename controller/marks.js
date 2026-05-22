@@ -21,7 +21,25 @@ exports.createMarks = async (req, res) => {
 
 exports.viewMarks = async (req, res) => {
     try {
-        const data = await MARKS.find().populate('student_name')
+        // const data = await MARKS.find().populate('student_name')
+        const data = await MARKS.aggregate([
+            {
+                $lookup: {
+                    from: 'students',
+                    localField: 'student_name',
+                    foreignField: '_id',
+                    as: 'student_info'
+                }
+            },
+            {
+                $unwind: '$student_info'
+            },
+            {
+                $addFields: {
+                    Sum: { $add: ['$s1', '$s2', '$s3'] }
+                }
+            }
+        ])
 
         res.status(200).json({
             status: 'Success',
